@@ -80,7 +80,7 @@ dataset/
 
 ├── images/
 
-└── labels/.
+└── labels/
 
 
 
@@ -164,19 +164,205 @@ dataset/
 
 ├── images/
 
-│ ├── train/
+│   ├── train/
 
-│ ├── val/
+│   ├── val/
 
-│ └── test/
+│   └── test/
 
 └── labels/
 
-├── train/
+&#x20;   ├── train/
 
-├── val/
+&#x20;   ├── val/
 
-└── test/
+&#x20;   └── test/
 
 ```
+
+
+
+\## Model Training
+
+
+
+Train the model using the following command:
+
+
+
+```bash
+
+yolo detect train model=yolo26n.pt data=data.yaml epochs=100 imgsz=640 batch=4 workers=0 device=cpu name=yolo26\_exp
+
+```
+
+
+
+Training parameters:
+
+
+
+\- `model=yolo26n.pt` – pretrained YOLO26n weights.
+
+\- `data=data.yaml` – dataset configuration file.
+
+\- `epochs=100` – number of training epochs.
+
+\- `imgsz=640` – input image size.
+
+\- `batch=4` – batch size.
+
+\- `workers=0` – number of data loading workers.
+
+\- `device=cpu` – training on CPU.
+
+
+
+Training results are saved to:
+
+
+
+```text
+
+runs/detect/yolo26\_exp/
+
+```
+
+
+
+\## Inference
+
+
+
+After training, the best model weights are stored in:
+
+
+
+```text
+
+runs/detect/yolo26\_exp/weights/best.pt
+
+```
+
+
+
+The trained model can be used for detection on images, video files and webcam streams.
+
+
+
+\### Image inference
+
+
+
+Detection on a single image:
+
+
+
+```bash
+
+yolo detect predict model=runs/detect/yolo26\_exp/weights/best.pt source=test\_media/photo.jpg conf=0.25 save=True
+
+```
+
+
+
+Detection on a set of images:
+
+
+
+```bash
+
+yolo detect predict model=runs/detect/yolo26\_exp/weights/best.pt source=test\_media/images conf=0.25 save=True
+
+```
+
+
+
+\### Video inference
+
+
+
+Detection on a video file:
+
+
+
+```bash
+
+yolo detect predict model=runs/detect/yolo26\_exp/weights/best.pt source=test\_media/video.mp4 conf=0.25 save=True
+
+```
+
+
+
+\### Webcam inference
+
+
+
+Real-time detection using a webcam:
+
+
+
+```bash
+
+yolo detect predict model=runs/detect/yolo26\_exp/weights/best.pt source=0 show=True
+
+```
+
+
+
+The inference results are saved in:
+
+
+
+```text
+
+runs/detect/
+
+```
+
+
+
+\## Results
+
+
+
+Training results are stored in:
+
+
+
+```text
+
+runs/detect/yolo26\_exp/
+
+```
+
+
+
+The directory contains:
+
+
+
+\- weights/best.pt – trained model weights.
+
+\- results.png – training metrics visualization.
+
+\- confusion\_matrix.png – confusion matrix for model evaluation.
+
+\- results.csv – training metrics history.
+
+
+
+Inference results are stored in:
+
+
+
+```text
+
+runs/detect/
+
+```
+
+
+
+The generated images and videos contain detected objects with bounding boxes and confidence scores.
 
