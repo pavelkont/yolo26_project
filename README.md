@@ -38,9 +38,11 @@ Classes used for training:
 
 The dataset itself is not included in this repository. To reproduce the training process, download the dataset from the provided link, create the dataset/ directory in the project root, and extract the images and label files into the following structure:
 
+```text
 dataset/
 ├── images/
 └── labels/
+```
 
 ## Installation
 
