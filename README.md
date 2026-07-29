@@ -49,8 +49,8 @@ dataset/
 Clone the repository:
 
 ```bash
-git clone https://gitflic.ru/project/pavelkont/yolo26\_project.git
-cd yolo26\_project
+git clone https://github.com/pavelkont/yolo26_project.git
+cd yolo26_project
 ```
 Create and activate a virtual environment:
 
@@ -61,7 +61,7 @@ python -m venv .venv
 Windows:
 
 ```bash
-.venv\\Scripts\\activate
+.venv\Scripts\activate
 ```
 Install dependencies:
 
@@ -74,7 +74,7 @@ pip install ultralytics opencv-python numpy matplotlib
 Run the dataset splitting script:
 
 ```bash
-python split\_dataset.py
+python split_dataset.py
 ```
 
 The script automatically splits the dataset into training, validation and test subsets (70% / 20% / 10%) and creates the required directory structure:
@@ -95,7 +95,7 @@ dataset/
 Train the model using the following command:
 
 ```bash
-yolo detect train model=yolo26n.pt data=data.yaml epochs=100 imgsz=640 batch=4 workers=0 device=cpu name=yolo26\_exp
+yolo detect train model=yolo26n.pt data=data.yaml epochs=100 imgsz=640 batch=4 workers=0 device=cpu name=yolo26_exp
 ```
 
 Training parameters:
@@ -129,13 +129,13 @@ The trained model can be used for detection on images, video files and webcam st
 Detection on a single image:
 
 ```bash
-yolo detect predict model=runs/detect/yolo26\_exp/weights/best.pt source=test\_media/photo.jpg conf=0.25 save=True
+yolo detect predict model=runs/detect/yolo26_exp/weights/best.pt source=test_media/photo.jpg conf=0.25 save=True
 ```
 
 Detection on a set of images:
 
 ```bash
-yolo detect predict model=runs/detect/yolo26\_exp/weights/best.pt source=test\_media/images conf=0.25 save=True
+yolo detect predict model=runs/detect/yolo26_exp/weights/best.pt source=test_media/images conf=0.25 save=True
 ```
 
 ### Video inference
@@ -143,7 +143,7 @@ yolo detect predict model=runs/detect/yolo26\_exp/weights/best.pt source=test\_m
 Detection on a video file:
 
 ```bash
-yolo detect predict model=runs/detect/yolo26\_exp/weights/best.pt source=test\_media/video.mp4 conf=0.25 save=True
+yolo detect predict model=runs/detect/yolo26_exp/weights/best.pt source=test_media/video.mp4 conf=0.25 save=True
 ```
 
 ### Webcam inference
@@ -151,7 +151,7 @@ yolo detect predict model=runs/detect/yolo26\_exp/weights/best.pt source=test\_m
 Real-time detection using a webcam:
 
 ```bash
-yolo detect predict model=runs/detect/yolo26\_exp/weights/best.pt source=0 show=True
+yolo detect predict model=runs/detect/yolo26_exp/weights/best.pt source=0 show=True
 ```
 
 The inference results are saved in:
@@ -172,7 +172,7 @@ The directory contains:
 
 - weights/best.pt – trained model weights.
 - results.png – training metrics visualization.
-- confusion\_matrix.png – confusion matrix for model evaluation.
+- confusion_matrix.png – confusion matrix for model evaluation.
 - results.csv – training metrics history.
 
 Inference results are stored in:
